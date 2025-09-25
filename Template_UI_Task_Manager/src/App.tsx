@@ -1,51 +1,63 @@
-import FilterControls from './components/FilterControls';
-import TaskForm from './components/TaskForm';
-import TaskItem from './components/TaskItem';
-import { useState } from 'react';
-
-interface Task {
-  id: string;
-  title: string;
-  completed: boolean;
-  priority: 'low' | 'medium' | 'high';
-}
+import FilterControls from "./components/FilterControls";
+import TaskForm from "./components/TaskForm";
+import TaskItem from "./components/TaskItem";
+import { useEffect, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import RootState from "./stores/store";
+import AppDispatch from "./stores/store";
+import {
+  fetchTasks,
+  addTask,
+  toggleTask,
+  deleteTask,
+} from "./features/task/taskSlice";
 
 const App = () => {
-  const [tasks, setTasks] = useState<Task[]>([
-    { id: '1', title: 'Học Redux Toolkit', completed: false, priority: 'high' },
-    { id: '2', title: 'Làm bài tập TS', completed: true, priority: 'medium' },
-  ]);
+  const dispatch = useDispatch<AppDispatch>();
+  const { tasks, status } = useSelector((state: RootState) => state.tasks);
 
   const [filters, setFilters] = useState({
-    status: 'all',
-    priority: 'all',
-    search: '',
+    status: "all",
+    priority: "all",
+    search: "",
   });
 
-  const handleAdd = (title: string, priority: 'low' | 'medium' | 'high') => {
-    setTasks([
-      ...tasks,
-      { id: Date.now().toString(), title, completed: false, priority },
-    ]);
+  useEffect(() => {
+    dispatch(fetchTasks());
+  }, [dispatch]);
+
+  const handleAdd = (title: string, priority: "low" | "medium" | "high") => {
+    // Map sang kiểu API (priority viết hoa chữ cái đầu)
+    dispatch(
+      addTask({
+        taskName: title,
+        priority: capitalize(priority) as "Low" | "Medium" | "High",
+      })
+    );
   };
 
   const handleToggle = (id: string) => {
-    setTasks(tasks.map((t) => (t.id === id ? { ...t, completed: !t.completed } : t)));
+    const task = tasks.find((t) => t.id === id);
+    if (task) dispatch(toggleTask(task));
   };
 
   const handleDelete = (id: string) => {
-    setTasks(tasks.filter((t) => t.id !== id));
+    dispatch(deleteTask(id));
   };
 
   const filteredTasks = tasks.filter((t) => {
     const matchStatus =
-      filters.status === 'all' ||
-      (filters.status === 'completed' && t.completed) ||
-      (filters.status === 'active' && !t.completed);
+      filters.status === "all" ||
+      (filters.status === "completed" && t.completed) ||
+      (filters.status === "active" && !t.completed);
 
-    const matchPriority = filters.priority === 'all' || t.priority === filters.priority;
+    const matchPriority =
+      filters.priority === "all" ||
+      t.priority.toLowerCase() === filters.priority;
 
-    const matchSearch = t.title.toLowerCase().includes(filters.search.toLowerCase());
+    const matchSearch = t.taskName
+      .toLowerCase()
+      .includes(filters.search.toLowerCase());
 
     return matchStatus && matchPriority && matchSearch;
   });
@@ -63,10 +75,14 @@ const App = () => {
         onSearchChange={(search) => setFilters({ ...filters, search })}
       />
       <div>
+        {status === "loading" && <p>Đang tải...</p>}
         {filteredTasks.map((task) => (
           <TaskItem
             key={task.id}
-            {...task}
+            id={task.id}
+            title={task.taskName}
+            completed={task.completed}
+            priority={task.priority.toLowerCase() as "low" | "medium" | "high"}
             onToggle={handleToggle}
             onDelete={handleDelete}
           />
@@ -75,5 +91,10 @@ const App = () => {
     </div>
   );
 };
+
+// helper để chuẩn hóa priority
+function capitalize(str: string) {
+  return str.charAt(0).toUpperCase() + str.slice(1);
+}
 
 export default App;
