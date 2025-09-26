@@ -3,8 +3,8 @@ import TaskForm from "./components/TaskForm";
 import TaskItem from "./components/TaskItem";
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import RootState from "./stores/store";
-import AppDispatch from "./stores/store";
+import type { RootState } from "./stores/store";
+import type { AppDispatch } from "./stores/store";
 import {
   fetchTasks,
   addTask,

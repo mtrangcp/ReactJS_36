@@ -1,34 +1,22 @@
 {
   "tasks": [
     {
-      "id": "1",
-      "taskName": "Học React Vite",
-      "completed": false,
-      "priority": "High"
-    },
-    {
-      "id": "2",
-      "taskName": "Ôn lại JavaScript",
-      "completed": true,
-      "priority": "Medium"
-    },
-    {
-      "id": "3",
-      "taskName": "Cài json-server",
+      "id": "926f",
+      "taskName": "aaaaaa",
       "completed": false,
       "priority": "Low"
     },
     {
-      "id": "4",
-      "taskName": "Làm bài tập React",
+      "id": "1f86",
+      "taskName": "bbbbb",
       "completed": false,
       "priority": "High"
     },
     {
-      "id": "5",
-      "taskName": "Đọc tài liệu Axios",
-      "completed": true,
-      "priority": "Medium"
+      "id": "a137",
+      "taskName": "abc",
+      "completed": false,
+      "priority": "High"
     }
   ]
 }

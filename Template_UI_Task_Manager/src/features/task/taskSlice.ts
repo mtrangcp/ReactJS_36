@@ -1,4 +1,5 @@
-import { createAsyncThunk, createSlice, PayloadAction } from "@reduxjs/toolkit";
+import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
+import type { PayloadAction } from "@reduxjs/toolkit";
 import axios from "axios";
 
 interface Task {
@@ -20,7 +21,7 @@ const initialState: TaskState = {
   error: null,
 };
 
-const API_URL = "http://localhost:3000/tasks";
+const API_URL = "http://localhost:8080/tasks";
 
 export const fetchTasks = createAsyncThunk("tasks/fetchTasks", async () => {
   const res = await axios.get<Task[]>(API_URL);
